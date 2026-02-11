@@ -1,0 +1,132 @@
+NAMA : MUHAMAD SATRIA NABIL
+KELAS : XI RPL 1
+
+
+PS C:\laragon\bin\mysql> mysql -u root
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.30 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2022, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database toko_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use toko_db;
+Database changed
+mysql> CREATE TABLE pelanggan(
+    -> id_pelanggan INT primary key,
+    -> nama_pelanggan VARCHAR(50),
+    -> kota VARCHAR(100));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE pesanan(
+    -> id_pesanan INT primary key,
+    -> tanggal_pesanan DATE,
+    -> id_pelanggan int);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO pelanggan (id_pelanggan, nama_pelanggan, kota) VALUES
+    -> (1, 'Andi', 'Jakarta'),
+    -> (2, 'Budi', 'Bandung'),
+    -> (3, 'Citra', 'Surabaya'),
+    -> (4, 'Dewi', 'Medan');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO pesanan (id_pesanan, tanggal_pesanan, id_pelanggan) VALUES
+    -> (101, '2024-01-10', 1),
+    -> (102, '2024-01-11', 2),
+    -> (103, '2024-01-12', 2);
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> describe pesanan;
++-----------------+------+------+-----+---------+-------+
+| Field           | Type | Null | Key | Default | Extra |
++-----------------+------+------+-----+---------+-------+
+| id_pesanan      | int  | NO   | PRI | NULL    |       |
+| tanggal_pesanan | date | YES  |     | NULL    |       |
+| id_pelanggan    | int  | YES  |     | NULL    |       |
++-----------------+------+------+-----+---------+-------+
+3 rows in set (0.04 sec)
+
+mysql> select * from pesanan;
++------------+-----------------+--------------+
+| id_pesanan | tanggal_pesanan | id_pelanggan |
++------------+-----------------+--------------+
+|        101 | 2024-01-10      |            1 |
+|        102 | 2024-01-11      |            2 |
+|        103 | 2024-01-12      |            2 |
++------------+-----------------+--------------+
+3 rows in set (0.01 sec)
+
+mysql> describe pelanggan;
++----------------+--------------+------+-----+---------+-------+
+| Field          | Type         | Null | Key | Default | Extra |
++----------------+--------------+------+-----+---------+-------+
+| id_pelanggan   | int          | NO   | PRI | NULL    |       |
+| nama_pelanggan | varchar(50)  | YES  |     | NULL    |       |
+| kota           | varchar(100) | YES  |     | NULL    |       |
++----------------+--------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from pelanggan;
++--------------+----------------+----------+
+| id_pelanggan | nama_pelanggan | kota     |
++--------------+----------------+----------+
+|            1 | Andi           | Jakarta  |
+|            2 | Budi           | Bandung  |
+|            3 | Citra          | Surabaya |
+|            4 | Dewi           | Medan    |
++--------------+----------------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select pelanggan.nama_pelanggan, pesanan.tanggal_pesanan
+    -> from pelanggan
+    -> INNER JOIN pesanan
+    -> ON pelanggan.id_pelanggan = pesanan.id_pelanggan;
++----------------+-----------------+
+| nama_pelanggan | tanggal_pesanan |
++----------------+-----------------+
+| Andi           | 2024-01-10      |
+| Budi           | 2024-01-11      |
+| Budi           | 2024-01-12      |
++----------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT pelanggan.nama_pelanggan, pesanan.tanggal_pesanan
+    -> FROM pelanggan
+    -> RIGHT JOIN pesanan
+    -> ON pelanggan.id_pelanggan = pesanan.id_pelanggan;
++----------------+-----------------+
+| nama_pelanggan | tanggal_pesanan |
++----------------+-----------------+
+| Andi           | 2024-01-10      |
+| Budi           | 2024-01-11      |
+| Budi           | 2024-01-12      |
++----------------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT pelanggan.nama_pelanggan, pesanan.tanggal_pesanan
+    -> FROM pelanggan
+    -> LEFT JOIN pesanan
+    -> ON pelanggan.id_pelanggan = pesanan.id_pelanggan;
++----------------+-----------------+
+| nama_pelanggan | tanggal_pesanan |
++----------------+-----------------+
+| Andi           | 2024-01-10      |
+| Budi           | 2024-01-12      |
+| Budi           | 2024-01-11      |
+| Citra          | NULL            |
+| Dewi           | NULL            |
++----------------+-----------------+
+5 rows in set (0.01 sec)
+
+mysql>
